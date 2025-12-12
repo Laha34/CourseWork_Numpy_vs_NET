@@ -1,0 +1,20 @@
+version: "3.9"
+
+services:
+  dotnet_benchmark:
+    build:
+      context: .
+      dockerfile: Dockerfile.dotnet
+    container_name: dotnet_benchmark
+    volumes:
+      - ./results:/app/results
+    tty: true
+
+  python_benchmark:
+    build:
+      context: .
+      dockerfile: Dockerfile.python
+    container_name: python_benchmark
+    volumes:
+      - ./results:/app/results
+    tty: true

@@ -1,0 +1,20 @@
+# Використовуємо SDK, щоб можна було запускати BenchmarkDotNet
+FROM mcr.microsoft.com/dotnet/sdk:7.0 AS build
+
+WORKDIR /app
+
+# Копіюємо csproj і робимо restore
+COPY ./dotnet/*.csproj ./
+RUN dotnet restore
+
+# Копіюємо решту коду
+COPY ./dotnet/ ./
+
+# Build і publish
+RUN dotnet publish -c Release -o /app/out
+
+# Робоча директорія для запуску бенчмарків
+WORKDIR /app/out
+
+# Команда для запуску BenchmarkDotNet
+CMD ["dotnet", "NumpyNetBenchmark.dll"]
